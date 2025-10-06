@@ -57,3 +57,11 @@ INGREDIENT_IDS = {
         "61c0c5a71d1f82001ybdaaa75",
     ],
 }
+
+class ErrorMessages:
+
+    AUTHORIZATION_ERROR = "You should be authorised"
+    MISSING_INGREDIENT_IDS_ERROR = "Ingredient ids must be provided"
+    MISSING_USER_FIELDS_ERROR = "Email, password and name are required fields"
+    USER_ALREADY_EXISTS_ERROR = "User already exists"
+    INVALID_CREDENTIALS_ERROR = "email or password are incorrect"

@@ -1,4 +1,5 @@
 from api.user_api import UserApi
+from src.data import ErrorMessages
 import pytest
 import allure
 
@@ -39,7 +40,7 @@ class TestUserCreation:
 
         assert response_duplicate.status_code == 403
         assert response_body.get("success") is False
-        assert response_body["message"] == "User already exists"
+        assert response_body["message"] == ErrorMessages.USER_ALREADY_EXISTS_ERROR
 
         access_token = response_creation.json()["accessToken"]
         cleanup_user(access_token)
@@ -64,5 +65,5 @@ class TestUserCreation:
         assert response.status_code == 403
         assert response_body.get("success") is False
         assert (
-            response_body["message"] == "Email, password and name are required fields"
+            response_body["message"] == ErrorMessages.MISSING_USER_FIELDS_ERROR
         )

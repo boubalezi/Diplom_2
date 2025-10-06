@@ -1,4 +1,5 @@
 from api.order_api import OrderApi
+from src.data import ErrorMessages
 import allure
 import pytest
 
@@ -31,4 +32,4 @@ class TestGetOrder:
         assert response.status_code == 401
         response_body = response.json()
         assert response_body["success"] is False
-        assert response_body["message"] == "You should be authorised"
+        assert response_body["message"] == ErrorMessages.AUTHORIZATION_ERROR

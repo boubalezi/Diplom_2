@@ -1,5 +1,6 @@
 from api.order_api import OrderApi
 from src.data import INGREDIENT_IDS
+from src.data import ErrorMessages
 import pytest
 import allure
 
@@ -33,7 +34,7 @@ class TestOrderCreationAuth:
 
         response_body = response_create_order.json()
         assert response_body.get("success") is False
-        assert response_body["message"] == "Ingredient ids must be provided"
+        assert response_body["message"] == ErrorMessages.MISSING_INGREDIENT_IDS_ERROR
 
     @allure.title(
         "С авторизацией: Проверка создания заказа с ингредиентами с невалидным хэшем"
@@ -71,4 +72,4 @@ class TestOrderCreationNoAuth:
         assert response_create_order.status_code == 401
         response_body = response_create_order.json()
         assert response_body["success"] is False
-        assert response_body["message"] == "You should be authorised"
+        assert response_body["message"] == ErrorMessages.AUTHORIZATION_ERROR

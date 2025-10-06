@@ -1,4 +1,5 @@
 from api.user_api import UserApi
+from src.data import ErrorMessages
 import allure
 import pytest
 
@@ -46,4 +47,4 @@ class TestUserLogin:
 
         assert response.status_code == 401
         assert body.get("success") is False
-        assert body["message"] == "email or password are incorrect"
+        assert body["message"] == ErrorMessages.INVALID_CREDENTIALS_ERROR
